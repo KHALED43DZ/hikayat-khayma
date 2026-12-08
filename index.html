@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حكايات الخيمة</title>
+<meta name="theme-color" content="#2a120a">
+<meta name="app-version" content="2.0.0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="style.css?v=2.0.0">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">⛺</span><h1>حكايات الخيمة</h1><span class="ver" id="ver">الإصدار v2.0.0</span></div>
+  <div class="top-btns"><button id="btnSettings" class="ghost" title="الإعدادات">⚙️ الإعدادات</button></div>
+</header>
+
+<main>
+  <section class="stage-col">
+    <div class="stage-wrap" id="stageWrap"><canvas id="stage"></canvas>
+      <div class="badge" id="liveBadge" hidden>● تسجيل</div></div>
+    <div class="steps" id="steps">
+      <span data-step="trend">١ ترند</span><span data-step="script">٢ سيناريو</span><span data-step="voice">٣ صوت</span><span data-step="render">٤ تصوير</span><span data-step="save">٥ حفظ</span>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+  </section>
+
+  <section class="ctl-col">
+    <button id="btnWorkshop" class="wide" type="button">🛠️ ورشة الشخصيات والأشياء <span class="pill" id="wsBadge"></span></button>
+    <div class="card">
+      <h2>الحكاية</h2>
+      <label>نوع الحكاية <select data-s="story" id="selStory"></select></label>
+      <div class="row2">
+        <label>المدة <select data-s="duration"><option value="1">دقيقة</option><option value="2">دقيقتان</option><option value="3">٣ دقائق</option></select></label>
+        <label>الاتجاه <select data-s="orient"><option value="v">عمودي 9:16</option><option value="h">أفقي 16:9</option></select></label>
+      </div>
+      <div class="row2">
+        <label>الزي <select data-s="costume" id="selCostume"></select></label>
+        <label>الأجواء <select data-s="ambience"><option value="night">ليل 🌙</option><option value="dusk">غروب 🌅</option><option value="day">نهار ☀️</option></select></label>
+      </div>
+      <div class="row2">
+        <label>الجودة <select data-s="quality"><option value="480">480p</option><option value="720">720p</option><option value="1080">1080p</option></select></label>
+        <label class="chk"><input type="checkbox" data-s="demo"> وضع تجريبي (صوت اصطناعي بلا مفاتيح)</label>
+      </div>
+      <div class="actions">
+        <button id="btnGo" class="primary">🎬 ابدأ الحكاية</button>
+        <button id="btnCancel" class="danger" hidden>إلغاء</button>
+        <button id="btnResume" class="ghost" hidden>↻ استئناف</button>
+      </div>
+      <p class="hint" id="hint">أبقِ الشاشة مفتوحة أثناء التصوير. التسجيل يتم بزمن الحكاية الحقيقي.</p>
+    </div>
+    <div class="card"><h2>السجل</h2><div id="log" class="log" aria-live="polite"></div></div>
+  </section>
+</main>
+
+<section class="lib">
+  <h2>🎞️ مكتبتي</h2>
+  <div id="library" class="grid"></div>
+  <p id="libEmpty" class="hint">لا توجد فيديوهات بعد.</p>
+</section>
+
+<section id="workshop" hidden>
+  <header class="top"><div class="brand"><button id="wsBack" type="button" class="ghost">→ رجوع</button><h1>🛠️ الورشة</h1><span class="pill" id="wsBadge2"></span></div><span class="ver" id="ver2">v2.0.0</span></header>
+  <div class="ws-body" id="wsBody"></div>
+</section>
+
+<dialog id="dlg">
+  <form method="dialog" class="dlg-body">
+    <div class="dlg-head"><h2>الإعدادات</h2><button value="close" class="ghost">إغلاق ✕</button></div>
+    <details open><summary>مفاتيح Gemini</summary>
+      <label>مفاتيح التحليل (السيناريو والبحث) — مفتاح في كل سطر<textarea data-s="keysText" rows="3" dir="ltr" placeholder="AIza..."></textarea></label>
+      <button type="button" class="ghost loadkeys" data-target="keysText">📂 تحميل المفاتيح من ملف txt</button>
+      <label>مفاتيح الصوت (اختياري، وإلا تُستعمل مفاتيح التحليل)<textarea data-s="voiceKeysText" rows="3" dir="ltr" placeholder="AIza..."></textarea></label>
+      <button type="button" class="ghost loadkeys" data-target="voiceKeysText">📂 تحميل المفاتيح من ملف txt</button>
+      <div class="row2">
+        <label>نموذج السيناريو<select data-s="scriptModel" id="selScriptModel" dir="ltr"></select></label>
+        <label>نموذج الصوت<select data-s="ttsModel" id="selTtsModel" dir="ltr"></select></label>
+      </div>
+      <button type="button" class="ghost" id="btnModels">🔄 استدعاء النماذج المتاحة لمفاتيحي</button>
+      <p class="hint" id="modelsStatus"></p>
+      <input type="file" id="keysFile" accept=".txt,text/plain" hidden>
+      <label>عدد العمّال المتوازيين للصوت<input type="number" min="1" max="6" data-s="workers"></label>
+      <p class="hint">المفاتيح تُحفظ في متصفحك فقط. تُرسل مباشرة إلى Google ولا تمر بأي خادم.</p>
+    </details>
+    <details><summary>الأصوات واللهجة</summary>
+      <div class="row2">
+        <label>صوت الشيخ <select data-s="voiceSheikh" class="voices"></select></label>
+        <label>صوت العجوز <select data-s="voiceAjouz" class="voices"></select></label>
+      </div>
+      <div class="row2">
+        <label>الراوي (المقعد الأيمن) <select data-s="seatRight" class="seats"></select></label>
+        <label>المتفاعل (المقعد الأيسر) <select data-s="seatLeft" class="seats"></select></label>
+      </div>
+      <label>اللهجة<input data-s="dialect"></label>
+    </details>
+    <details><summary>الترجمة والصوت</summary>
+      <label class="chk"><input type="checkbox" data-s="subOn"> إظهار الترجمة</label>
+      <div class="row2">
+        <label>الحجم <select data-s="subSize"><option value="s">صغير</option><option value="m">متوسط</option><option value="l">كبير</option></select></label>
+        <label>الموضع <select data-s="subPos"><option value="bottom">أسفل</option><option value="middle">وسط</option><option value="top">أعلى</option></select></label>
+      </div>
+      <div class="row2">
+        <label>لون النص <input type="color" data-s="subColor"></label>
+        <label>لون الكلمة الحالية <input type="color" data-s="subHi"></label>
+      </div>
+      <label>الخط<input data-s="subFont" dir="ltr"></label>
+      <label class="chk"><input type="checkbox" data-s="ambient"> أجواء صوتية خفيفة (ريح/نار)</label>
+      <label class="chk"><input type="checkbox" data-s="muteRec"> كتم الصوت في السماعات أثناء التسجيل</label>
+    </details>
+    <details><summary>نسخ احتياطي</summary>
+      <div class="actions">
+        <button type="button" id="bkLight" class="ghost">نسخة خفيفة (إعدادات + سيناريوهات)</button>
+        <button type="button" id="bkFull" class="ghost">نسخة كاملة (مع الصوت والفيديو)</button>
+        <button type="button" id="bkImport" class="ghost">استعادة…</button>
+        <input type="file" id="bkFile" accept="application/json" hidden>
+      </div>
+    </details>
+    <p class="hint" id="aboutVer"></p>
+  </form>
+</dialog>
+
+<script src="js/stage.js?v=2.0.0"></script>
+<script src="js/theater.js?v=2.0.0"></script>
+<script src="js/cast.js?v=2.0.0"></script>
+<script src="js/db.js?v=2.0.0"></script>
+<script src="js/rig.js?v=2.0.0"></script>
+<script src="js/gemini.js?v=2.0.0"></script>
+<script src="js/recorder.js?v=2.0.0"></script>
+<script src="js/workshop.js?v=2.0.0"></script>
+<script src="js/app.js?v=2.0.0"></script>
+</body>
+</html>

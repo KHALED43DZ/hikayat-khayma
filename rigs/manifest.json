@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "roles": {
+  "sheikh": {
+   "parts": {
+    "head": "rigs/sheikh/head.png",
+    "torso": "rigs/sheikh/torso.png",
+    "upper_arm": "rigs/sheikh/upper_arm.png",
+    "hand_open": "rigs/sheikh/hand_open.png",
+    "hand_point": "rigs/sheikh/hand_point.png",
+    "hand_fist": "rigs/sheikh/hand_fist.png",
+    "hand_palm": "rigs/sheikh/hand_palm.png",
+    "legs": "rigs/sheikh/legs.png"
+   },
+   "cal": {}
+  },
+  "ajouz": {
+   "parts": {
+    "head": "rigs/ajouz/head.png",
+    "torso": "rigs/ajouz/torso.png",
+    "upper_arm": "rigs/ajouz/upper_arm.png",
+    "hand_open": "rigs/ajouz/hand_open.png",
+    "hand_point": "rigs/ajouz/hand_point.png",
+    "hand_fist": "rigs/ajouz/hand_fist.png",
+    "hand_palm": "rigs/ajouz/hand_palm.png",
+    "legs": "rigs/ajouz/legs.png"
+   },
+   "cal": {}
+  }
+ },
+ "faces": {
+  "eyes": [
+   "rigs/faces/eye1.png",
+   "rigs/faces/eye2.png",
+   "rigs/faces/eye3.png",
+   "rigs/faces/eye4.png",
+   "rigs/faces/eye5.png",
+   "rigs/faces/eye6.png",
+   "rigs/faces/eye7.png",
+   "rigs/faces/eye8.png"
+  ],
+  "mouths": [
+   "rigs/faces/mouth1.png",
+   "rigs/faces/mouth2.png",
+   "rigs/faces/mouth3.png",
+   "rigs/faces/mouth4.png",
+   "rigs/faces/mouth5.png",
+   "rigs/faces/mouth6.png",
+   "rigs/faces/mouth7.png",
+   "rigs/faces/mouth8.png",
+   "rigs/faces/mouth9.png",
+   "rigs/faces/mouth10.png"
+  ]
+ },
+ "objects": {
+  "tea_table": {
+   "src": "rigs/objects/tea_table.png",
+   "cal": {}
+  }
+ },
+ "backgrounds": {
+  "v": "rigs/bg/bg_v.jpg",
+  "h": "rigs/bg/bg_h.jpg"
+ }
+}
